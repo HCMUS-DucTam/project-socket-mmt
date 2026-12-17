@@ -33,6 +33,7 @@ void ui_init() {
       termios raw = g_old_settings;
       raw.c_lflag &= ~ICANON;
       raw.c_lflag &= ~ECHO;
+      raw.c_lflag &= ~ISIG;
       raw.c_cc[VMIN] = 1;
       raw.c_cc[VTIME] = 0;
       tcsetattr(STDIN_FILENO, TCSANOW, &raw);

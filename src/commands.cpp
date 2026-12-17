@@ -1,19 +1,17 @@
-// commands.cpp - đọc lệnh /list, /chat, ... và gọi đúng hàm của A và B
 #include "commands.h"
 #include <sstream>
 #include "ui.h"
 #include "common.h"
-#include "discovery.h"       // của A
-#include "file_transfer.h"   // của A
-#include "chat.h"            // của B
+#include "discovery.h"
+#include "file_transfer.h"
+#include "chat.h"
 
 bool handle_line(const std::string& line, const std::string& my_name) {
     std::istringstream iss(line);
     std::string cmd;
-    iss >> cmd;                          // lấy từ đầu tiên của dòng
-    if (cmd.empty()) return true;        // dòng trống: không làm gì
+    iss >> cmd;
+    if (cmd.empty()) return true;
 
-    // Không bắt đầu bằng "/": đây là tin nhắn, gửi cho partner hiện tại
     if (cmd[0] != '/') {
         std::string err;
         if (send_current(line, err)) ui_print("[" + my_name + "] " + line);
@@ -34,7 +32,7 @@ bool handle_line(const std::string& line, const std::string& my_name) {
     }
     else if (cmd == "/chat") {
         std::string key;
-        iss >> key;                                  // từ thứ hai: tên hoặc số
+        iss >> key;
         Peer peer;
         std::string err;
         if (key.empty()) {
@@ -60,7 +58,7 @@ bool handle_line(const std::string& line, const std::string& my_name) {
             ui_print("No chat open");
         } else {
             std::string path;
-            std::getline(iss >> std::ws, path);      // phần CÒN LẠI của dòng (có thể có dấu cách)
+            std::getline(iss >> std::ws, path);
             while (!path.empty() && path.back() == ' ') path.pop_back();
             if (path.empty()) ui_print("Usage: /send <file>");
             else send_file_start(my_name, peer, path);
@@ -96,7 +94,7 @@ bool handle_line(const std::string& line, const std::string& my_name) {
         ui_print("/quit                 exit");
     }
     else if (cmd == "/quit") {
-        return false;                    // báo cho main thoát vòng lặp
+        return false;
     }
     else {
         ui_print("Unknown command. Type /help");
